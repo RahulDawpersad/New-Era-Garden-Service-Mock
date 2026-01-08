@@ -1,0 +1,854 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f9f9f9;
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Color scheme */
+:root {
+    --primary-green: #27ae60;
+    --secondary-green: #2c3e50;
+    --light-bg: #ffffff;
+    --accent-blue: #3498db;
+    --text-dark: #2c3e50;
+    --text-light: #ffffff;
+}
+
+/* Header */
+header {
+    background-color: var(--light-bg);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    transition: background 0.3s;
+}
+
+/* header.scrolled {
+    background-color: var(--primary-green);
+    color: var(--text-light);
+}
+
+header.scrolled .logo,
+header.scrolled .nav-links li a {
+    color: var(--text-light);
+}
+
+header.scrolled .hamburger span {
+    background-color: var(--text-light);
+} */
+
+.top-bar {
+    background-color: var(--secondary-green);
+    color: var(--text-light);
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.contact-top {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.contact-top a {
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.contact-top a:hover {
+    color: var(--accent-blue);
+    transform: scale(1.05);
+}
+
+.social-top {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-top a {
+    color: var(--text-light);
+    font-size: 1.2rem;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.social-top a:hover {
+    color: var(--accent-blue);
+    transform: scale(1.1);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+/* .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--primary-green);
+    display: flex;
+    align-items: center;
+} */
+
+.logo img {
+    height: 80px;
+    width: auto;
+    /* object-fit: contain; */
+}
+
+/* .logo i {
+    margin-right: 0.5rem;
+    color: var(--primary-green);
+} */
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links li a {
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+    color: var(--primary-green);
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-dark);
+    transition: all 0.3s;
+}
+
+/* Hero section */
+#hero {
+    background: url('https://images.pexels.com/photos/158028/bellingrath-gardens-alabama-landscape-scenic-158028.jpeg?cs=srgb&dl=pexels-pixabay-158028.jpg&fm=jpg') no-repeat center center/cover;
+    background-attachment: fixed;
+    color: var(--text-light);
+    text-align: center;
+    /* padding: 10rem 1rem 8rem; */
+    margin-top: 160px;
+    position: relative;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+#hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+#hero p {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.btn {
+    background-color: var(--accent-blue);
+    color: var(--text-light);
+    padding: 1rem 2rem;
+    border-radius: 5px;
+    transition: background 0.3s, transform 0.3s;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.btn:hover {
+    background-color: var(--primary-green);
+    transform: translateY(-3px);
+}
+
+/* Services section */
+#services {
+    max-width: 1200px;
+    margin: 4rem auto;
+    padding: 1rem;
+}
+
+#services h2 {
+    text-align: center;
+    color: var(--primary-green);
+    margin-bottom: 3rem;
+    font-size: 2.5rem;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.service-item {
+    background-color: var(--light-bg);
+    padding: 0;
+    border-radius: 10px;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+}
+
+.service-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+.service-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.service-item:hover img {
+    transform: scale(1.05);
+}
+
+.service-item h3,
+.service-item p {
+    padding: 1rem 2rem;
+}
+
+.service-item h3 {
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+/* Why Choose Us section */
+#why-choose-us {
+    background: url('artificial-green-grass.jpg') no-repeat center center/cover;
+    background-attachment: fixed;
+    padding: 4rem 1rem;
+    text-align: center;
+    position: relative;
+}
+
+#why-choose-us::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(22, 22, 22, 0.4);
+    /* Light overlay for readability */
+    z-index: 1;
+}
+
+#why-choose-us>* {
+    position: relative;
+    z-index: 2;
+}
+
+#why-choose-us h2 {
+    color: var(--light-bg);
+    margin-bottom: 3rem;
+    font-size: 2.5rem;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.why-item {
+    background-color: var(--light-bg);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.why-item:hover {
+    transform: translateY(-5px);
+}
+
+.why-item i {
+    font-size: 3rem;
+    color: var(--primary-green);
+    margin-bottom: 1rem;
+}
+
+.why-item h3 {
+    margin-bottom: 1rem;
+}
+
+/* Gallery section */
+#gallery {
+    max-width: 1200px;
+    margin: 4rem auto;
+    padding: 1rem;
+}
+
+#gallery h2 {
+    text-align: center;
+    color: var(--primary-green);
+    margin-bottom: 3rem;
+    font-size: 2.5rem;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+.gallery-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.gallery-item:hover::after {
+    opacity: 1;
+}
+
+.gallery-caption {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    color: var(--text-light);
+    font-size: 1.2rem;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 1;
+}
+
+.gallery-item:hover .gallery-caption {
+    opacity: 1;
+}
+
+/* Testimonials section */
+/* ---------- TESTIMONIAL SECTION ---------- */
+.testimonials-section {
+  padding: 90px 0;
+  background: #fff;
+  color: #333;
+  font-family: Arial, sans-serif;
+}
+
+.testimonials-section .container {
+  width: 90%;
+  margin: auto;
+  max-width: 1200px;
+}
+
+/* Header */
+.section-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-header h2 {
+  font-size: 32px;
+  color: #2c6b2f; /* green from theme */
+  margin-bottom: 10px;
+}
+
+.section-header p {
+  color: #555;
+  font-size: 16px;
+}
+
+/* Cards */
+.testimonials-cards {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.testimonial-card {
+  flex: 1 1 300px;
+  background: #f7f7f7;
+  border-left: 5px solid #2c6b2f;
+  padding: 25px 20px;
+  border-radius: 8px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+}
+
+.quote-text {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: #444;
+}
+
+/* Author */
+.testimonial-author {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.testimonial-author img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #2c6b2f;
+}
+
+.testimonial-author h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: bold;
+  color: #2c6b2f;
+}
+
+.testimonial-author span {
+  font-size: 13px;
+  color: #666;
+}
+
+/* #testimonials {
+    background-color: #f9f9f9;
+    padding: 4rem 1rem;
+    text-align: center;
+}
+
+#testimonials h2 {
+    color: var(--primary-green);
+    margin-bottom: 3rem;
+    font-size: 2.5rem;
+}
+
+.testimonial-carousel {
+    overflow: hidden;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.testimonial-grid {
+    display: flex;
+    width: max-content;
+    animation: testimonial-scroll 30s linear infinite;
+}
+
+.testimonial-grid:hover {
+    animation-play-state: paused;
+}
+
+@keyframes testimonial-scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.testimonial-item {
+    background-color: var(--light-bg);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
+    font-style: italic;
+    flex: 0 0 300px;
+    margin: 0 1rem;
+    position: relative;
+    transition: transform 0.3s;
+}
+
+.testimonial-item:hover {
+    transform: scale(1.05);
+}
+
+.testimonial-item i {
+    font-size: 2rem;
+    color: var(--primary-green);
+    opacity: 0.3;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+}
+
+.testimonial-item p {
+    margin-bottom: 1rem;
+    margin-top: 1.5rem;
+}
+
+.testimonial-item h4 {
+    font-style: normal;
+    color: var(--primary-green);
+} */
+
+/* About section */
+#about {
+    background-color: #ecf0f1;
+    padding: 4rem 1rem;
+    text-align: center;
+}
+
+#about h2 {
+    color: var(--primary-green);
+    margin-bottom: 1.5rem;
+    font-size: 2.5rem;
+}
+
+#about p {
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    font-size: 1.1rem;
+}
+
+/* Contact section */
+#contact {
+    max-width: 1200px;
+    margin: 4rem auto;
+    padding: 2rem;
+    background: url('https://thumbs.dreamstime.com/b/mystical-forest-spring-nature-background-colorful-landscape-enchanted-trees-green-leaves-scenery-path-dreamy-foggy-170168341.jpg') no-repeat center/cover;
+    position: relative;
+    border-radius: 10px;
+    color: var(--text-light);
+}
+
+#contact::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 10px;
+    z-index: 0;
+}
+
+#contact>* {
+    position: relative;
+    z-index: 1;
+}
+
+#contact h2 {
+    text-align: center;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.contact-info {
+    font-size: 1.2rem;
+}
+
+.contact-info p {
+    margin: 0.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.contact-info i {
+    font-size: 1.5rem;
+    color: var(--primary-green);
+}
+
+.map-container {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+input,
+textarea {
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-light);
+    transition: border 0.3s, background 0.3s;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--primary-green);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+button {
+    background-color: var(--primary-green);
+    color: var(--text-light);
+    border: none;
+    padding: 1rem;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background 0.3s, transform 0.3s;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: var(--accent-blue);
+    transform: translateY(-3px);
+}
+
+/* Footer */
+footer {
+    background-color: var(--primary-green);
+    color: var(--text-light);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.9rem;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-links a {
+    font-size: 1.2rem;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--accent-blue);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 1s ease-out forwards;
+    opacity: 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--light-bg);
+        padding: 1rem 0;
+        text-align: center;
+        z-index: 999;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    header.scrolled .nav-links {
+        background-color: var(--primary-green);
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+    }
+
+    #hero h1 {
+        font-size: 2.5rem;
+    }
+
+    #hero p {
+        font-size: 1.2rem;
+    }
+
+    #hero {
+        margin-top: 140px;
+        /* Adjusted for mobile */
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .logo img {
+        height: 60px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .top-bar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.8rem;
+        padding: 0.5rem;
+    }
+
+    .contact-top {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: flex-start;
+    }
+
+    .social-top {
+        justify-content: flex-end;
+    }
+
+    /* .testimonial-grid {
+        animation: testimonial-scroll 20s linear infinite;
+    }
+
+    .testimonial-item {
+        flex: 0 0 80%;
+        margin: 0 0.5rem;
+    } */
+}
